@@ -1068,14 +1068,14 @@ window.__ModuleLoader__.load({ id: 'dsh-comfyui-web', factory: require => {
     ctx.effect(() => ctx.slots.inject('tool.call.toolview', () => ctx.slots.register({
       name: 'tool.call.toolview', key: 'mcp__comfyui__get_video'
     }, ComfyImageResult)));
-    ctx.effect(() => ctx.slots.inject('conversation.chat.turnTail', () => ctx.slots.register({
-      name: 'conversation.chat.turnTail', id: ID + '.images', order: 35,
-      inject: sessionId => {
-        const loadImage = attachment => ctx.uiConversation.imageUrl(sessionId, attachment);
-        loadImage.peek = attachment => ctx.uiConversation.peekImageUrl(sessionId, attachment);
-        return { resultSource: ctx.uiConversation.binding(sessionId).target('chat'), loadImage, generationSource: taskSource(sessionId) };
-      }
-    }, ComfyTurnResults)));
+    //ctx.effect(() => ctx.slots.inject('conversation.chat.turnTail', () => ctx.slots.register({
+    //  name: 'conversation.chat.turnTail', id: ID + '.images', order: 35,
+    //  inject: sessionId => {
+    //    const loadImage = attachment => ctx.uiConversation.imageUrl(sessionId, attachment);
+    //    loadImage.peek = attachment => ctx.uiConversation.peekImageUrl(sessionId, attachment);
+    //    return { resultSource: ctx.uiConversation.binding(sessionId).target('chat'), loadImage, generationSource: taskSource(sessionId) };
+    //  }
+    //}, ComfyTurnResults)));
     ctx.effect(() => ctx.sidebarRightTabs.register({ id: ID, kind: ID, keepMounted: true, title: () => 'ComfyUI',
       guide: [{ id: 'comfyui', order: 35, title: () => 'ComfyUI', description: () => t('节点编辑 · 实时预览 · AI 操作') }] }));
     ctx.effect(() => ctx.slots.inject('sidebar.right.pane.tab', () => ctx.slots.register({ name: 'sidebar.right.pane.tab', key: ID,
